@@ -1,0 +1,28 @@
+<div>
+    <h1 style=" font-weight: bold; color: red;">Pokémon</h1>
+</div>
+<div class="row">
+    <div class="col-10">
+        <!-- <input class="form-control"type="text" #currentPokemonNameInput> -->
+        <input class="form-control"type="text" [(ngModel)]="currentPokemonName">
+    </div>
+        <div class="col-2"><button (click)="onAddButtonClick()" class="btn btn-primary"> Ajouter</button>
+    </div>
+    <div class="mt-2 mb-2">
+        @if(pokemonAdded){
+            Un pokémon à été ajouté 
+        } @else {
+            Aucun Pokémon n'a été ajouté 
+        }
+    </div>
+</div>
+@for (pokemon of pokemons; track $index) {
+    <app-pokemon-item [level]="pokemonLevel" [pokemon]="pokemon"></app-pokemon-item>
+}
+
+@if (deletedPokemonName) {
+  <ngb-toast class="app-notif" header="Pokémon supprimé" (hidden)="deletedPokemonName=''">
+    Le pokémon {{deletedPokemonName}} à été supprimé
+  </ngb-toast>
+}
+

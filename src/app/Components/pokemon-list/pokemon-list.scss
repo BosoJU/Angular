@@ -1,0 +1,10 @@
+.app-notif{
+    position:fixed;
+    bottom: 16px;
+    right: 16px;
+}
+
+:host{
+    display: block;
+    border-bottom: 1px solid black
+}
